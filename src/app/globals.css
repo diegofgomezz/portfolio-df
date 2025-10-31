@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* CSS Variables */
+:root {
+  --bg: #f7f7f8;
+  --fg: #0b0b0f;
+  --accent: #7c3aed;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--fg);
+  background: var(--bg);
+}
+
+/* Smooth fonts */
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* Basic container widths */
+.container {
+  @apply max-w-7xl mx-auto px-6;
+}
+
+/* Marquee base */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 2rem;
+}
+.marquee__track {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 2rem;
+  animation: marquee 24s linear infinite;
+  will-change: transform;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Image card hover */
+.card {
+  @apply relative overflow-hidden rounded-2xl bg-white ring-1 ring-black/10; 
+}
+
+/* Section spacing */
+.section {
+  @apply py-20 md:py-28;
+}
+
+/* Button styles */
+.btn {
+  @apply inline-flex items-center gap-2 px-5 py-3 rounded-full bg-black text-white font-medium hover:opacity-90 transition;
+}
+
+/* Masonry layout */
+.masonry {
+  column-gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .masonry { column-count: 2; }
+}
+@media (min-width: 1024px) {
+  .masonry { column-count: 3; }
+}
+@media (min-width: 1536px) {
+  .masonry { column-count: 4; }
+}
+.masonry-item { break-inside: avoid; margin-bottom: 1.25rem; }
